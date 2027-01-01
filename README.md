@@ -1,7 +1,7 @@
 # Xtreme360 Test Kit
 
-Tries [Xtreme360](https://github.com/msntsroot/xtreme360) on a real Xbox 360, with free games only, and says whether it's
-within the [performance limits](https://github.com/msntsroot/xtreme360/blob/main/docs/performance.md).
+Tries [Xtreme360](https://github.com/Open-Xtreme-360/open-xtreme360) on a real Xbox 360, with free games only, and says whether it's
+within the [performance limits](https://github.com/Open-Xtreme-360/open-xtreme360/blob/main/docs/performance.md).
 
 *Testa o Xtreme360 em um Xbox 360 de verdade, só com jogos livres, e diz se ele está dentro dos limites de desempenho.*
 

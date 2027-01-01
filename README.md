@@ -5,7 +5,8 @@ within the [performance limits](https://github.com/Open-Xtreme-360/open-xtreme36
 
 *Testa o Xtreme360 em um Xbox 360 de verdade, só com jogos livres, e diz se ele está dentro dos limites de desempenho.*
 
-1. Install test builds of the launcher and of the emulators (`DEV=ON tools/build.sh`, in each) and turn FTP on.
+1. Install test builds of the launcher and of the emulators (`DEV=ON tools/build.sh`, in each), turn the emulators on in the
+   Plug-ins tab, and FTP in Settings.
 2. On the PC, with Python 3.10 or later:
 
    ```bash

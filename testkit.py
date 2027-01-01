@@ -20,13 +20,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 LAUNCHER = "/Hdd1/Xtreme360"
+OPENINGS = 3  # one alone may be lucky
+FIRST_REPORT_SECONDS = 9
 TEST_FRAMES = 1800  # half a minute of each game
 LOG_LINE = re.compile(r"frames: CPU ([\d.]+) ms .*?GPU ([\d.]+) ms .*?(\d+) late in (\d+), (\d+) MB")
 PLAY_LINE = re.compile(r"player: (\d+) frames, ([\d.]+) ms each, ([\d.]+) the longest, (\d+) over 16 ms, (\d+) late on the screen, (\d+) gaps")
 READY_LINE = re.compile(r"start: ready to draw after (\d+) ms")
 RIGHT, LEFT, DOWN, UP, RB = "0008", "0004", "0002", "0001", "0200"
 
-LIMITS = {"ready_ms": 300, "cpu_ms": 2.0, "gpu_ms": 5.0, "late": 0, "memory_mb": 200, "game_ms": 13.0, "game_late_share": 0.03, "game_gaps": 3}
+LIMITS = {"ready_ms": 200, "opening_late": 5, "cpu_ms": 1.5, "gpu_ms": 5.0, "late": 0, "memory_mb": 70, "game_ms": 13.0, "game_late_share": 0.03, "game_gaps": 3}
 
 
 class Report:
@@ -138,24 +140,34 @@ def send(console, folder):
             console.write(there, path.read_bytes())
 
 
+def read_log(console):
+    log = console.read(LAUNCHER + "/default.log").decode("latin-1")
+    ready = READY_LINE.search(log)
+    return ready and int(ready[1]), [list(map(float, found)) for found in LOG_LINE.findall(log)]
+
+
 def try_launcher(console, report):
     print("Launcher", flush=True)
-    console.site("RESTART")
-    time.sleep(5)
-    if not console.wait(60):
-        return report.fail("it didn't come back")
-    time.sleep(12)
+    openings = []
+    for _ in range(OPENINGS):
+        console.site("RESTART")
+        time.sleep(5)
+        if not console.wait(60):
+            return report.fail("it didn't come back")
+        time.sleep(FIRST_REPORT_SECONDS)
+        openings.append(read_log(console))
+    if not all(ready and reports for ready, reports in openings):
+        return report.fail("its log has no frame times: is it a test build?")
+    report.check("ready to draw, the slowest", max(ready for ready, _ in openings), LIMITS["ready_ms"], " ms")
+    report.check("late frames while it opens, the most", max(reports[0][2] for _, reports in openings), LIMITS["opening_late"])
     # Through the tabs, and up and down in each, for as long as two reports take.
     for _ in range(9):
         console.site("PRESS " + " ".join([DOWN, RIGHT, DOWN, LEFT, UP, UP, RB]))
         time.sleep(1.5)
     time.sleep(6)
-    log = console.read(LAUNCHER + "/default.log").decode("latin-1")
-    ready, reports = READY_LINE.search(log), [list(map(float, found)) for found in LOG_LINE.findall(log)]
-    if not ready or len(reports) < 3:
-        return report.fail("its log has no frame times: is it a test build?")
-    report.check("ready to draw", int(ready[1]), LIMITS["ready_ms"], " ms")
-    later = reports[1:]  # the first one has the opening in it
+    later = read_log(console)[1][1:]  # the first one has the opening in it
+    if len(later) < 2:
+        return report.fail("its log stopped")
     report.check("CPU in each frame", max(one[0] for one in later), LIMITS["cpu_ms"], " ms")
     report.check("GPU in each frame", max(one[1] for one in later), LIMITS["gpu_ms"], " ms")
     report.check("late frames", sum(one[2] for one in later), LIMITS["late"])

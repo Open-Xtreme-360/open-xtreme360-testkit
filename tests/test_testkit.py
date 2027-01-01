@@ -41,10 +41,11 @@ class TestkitTest(unittest.TestCase):
         return report.failed
 
     def test_launcher(self):
-        opening, good = ("0.65", 5, 74), ("0.55", 0, 77)
+        opening, good = ("1.05", 5, 64), ("0.55", 0, 65)
         self.assertEqual(self.failures(opening, good, good), 0)
         self.assertEqual(self.failures(opening, good, ("2.50", 1, 300)), 3)
         self.assertEqual(self.failures(opening), 1)
+        self.assertEqual(self.failures(("1.05", 36, 64), good, good), 1)
 
     def test_player(self):
         line = "player: 1801 frames, 1.13 ms each, 4.20 the longest, 0 over 16 ms, 1 late on the screen, 2 gaps in the sound"

@@ -37,4 +37,4 @@ The games come straight from who made them, and are checked. They aren't in this
 
 Tests: `python3 tests/test_testkit.py` · GPL-3.0 or later
 
-Not affiliated with Microsoft; Xbox is its trademark. / Sem vínculo com a Microsoft; Xbox é marca dela. [Terms and privacy](https://open-xtreme-360.github.io/open-xtreme360/legal/) / [Termos e privacidade](https://open-xtreme-360.github.io/open-xtreme360/legal/)
+An independent project, not affiliated with the console's maker. Trademarks belong to their owners. / Projeto independente, sem vínculo com a fabricante do console. As marcas são dos seus donos. [Terms and privacy](https://open-xtreme-360.github.io/open-xtreme360/legal/) / [Termos e privacidade](https://open-xtreme-360.github.io/open-xtreme360/legal/)

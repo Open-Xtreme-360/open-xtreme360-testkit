@@ -6,6 +6,8 @@ on:
 permissions:
   contents: read
 jobs:
+  origins:
+    uses: Open-Xtreme-360/.github/.github/workflows/origins.yml@main
   testkit:
     runs-on: ubuntu-24.04
     timeout-minutes: 5

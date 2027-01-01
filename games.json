@@ -1,0 +1,46 @@
+[
+	{
+		"name": "Nova the Squirrel",
+		"path": "Roms/NES/Nova the Squirrel.nes",
+		"url": "https://github.com/NovaSquirrel/NovaTheSquirrel/releases/download/v1.0.6a/nova.nes",
+		"sha256": "e4780e90b9d1587489bfb797d2ca395be21371ea9262fa9f87f99324ec6960ab",
+		"license": "GPL-3.0"
+	},
+	{
+		"name": "µCity",
+		"path": "Roms/GBC/uCity.gbc",
+		"url": "https://github.com/AntonioND/ucity/releases/download/v1.3/ucity.gbc",
+		"sha256": "9422ee2ca7b7ea1d46b58b2a429fff3f354dfd3e732dee1e7ae6220f148ce6e0",
+		"license": "GPL-3.0"
+	},
+	{
+		"name": "240p Test Mini",
+		"path": "Roms/GBA/240p Test.gba",
+		"url": "https://github.com/pinobatch/240p-test-mini/releases/download/v0.23/240pee_mb.gba",
+		"sha256": "47844f7140738a06f8f3bc09780da3ab095539a250b870f614feed561d9d6f34",
+		"license": "GPL-2.0"
+	},
+	{
+		"name": "SNES Speed Test",
+		"path": "Roms/SNES/Speed Test.sfc",
+		"url": "https://github.com/VitorVilela7/SnesSpeedTest/releases/download/v5.1/speed_test_v51.sfc",
+		"sha256": "21c24e4b0ec2cb32eeba25c5311aa39bd3228fc1327d2719c0b88671884c2541",
+		"license": "none stated, offered by its author"
+	},
+	{
+		"name": "Miniplanets",
+		"path": "Roms/Mega Drive/Miniplanets.md",
+		"url": "https://raw.githubusercontent.com/sikthehedgehog/miniplanets/master/Miniplanets%20REMIX%20Ver%20%28REV04%29.bin",
+		"sha256": "e8aee1b9fedca87b638a7624709d7f6e1a2aff8a5222083346d1cd63963acbe7",
+		"license": "Zlib"
+	},
+	{
+		"name": "He Run",
+		"path": "Roms/PS1/He Run/HERUN.ISO",
+		"url": "https://github.com/emymin/He-Run-PSX/releases/download/1.0/HERUN.ISO",
+		"sha256": "f55be0d6d81f0eb914a0782960801f201425509c9576f46cd407061ff07874fa",
+		"license": "none stated, offered by its author",
+		"open": "Roms/PS1/He Run/He Run.cue",
+		"text": "FILE \"HERUN.ISO\" BINARY\n  TRACK 01 MODE2/2352\n    INDEX 01 00:00:00\n"
+	}
+]

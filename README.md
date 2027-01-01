@@ -35,3 +35,5 @@ The games come straight from who made them, and are checked. They aren't in this
 **Add a game:** a line in `games.json`, if its author offers it for free. Commercial games aren't accepted, not even old ones.
 
 Tests: `python3 tests/test_testkit.py` · GPL-3.0 or later
+
+Not affiliated with Microsoft; Xbox is its trademark. / Sem vínculo com a Microsoft; Xbox é marca dela.
